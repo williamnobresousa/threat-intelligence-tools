@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/williamnobresousa/threat-intelligence-tools/blob/main/schemas/ip-reputation.schema.json",
+  "title": "IP Reputation Result",
+  "description": "Common output contract for independent IP reputation CLI implementations.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "tool", "indicator", "scan", "providers", "assessment"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "tool": { "type": "string", "const": "ip-reputation" },
+    "indicator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "type", "is_public"],
+      "properties": {
+        "value": { "type": "string" },
+        "type": { "type": "string", "enum": ["ipv4", "ipv6"] },
+        "is_public": { "type": "boolean" }
+      }
+    },
+    "scan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["started_at", "completed_at"],
+      "properties": {
+        "started_at": { "type": "string", "format": "date-time" },
+        "completed_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "providers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "status", "data"],
+        "properties": {
+          "name": { "type": "string", "enum": ["abuseipdb", "virustotal", "urlhaus", "threatfox", "otx"] },
+          "status": { "type": "string", "enum": ["success", "no_match", "not_applicable", "not_configured", "rate_limited", "timeout", "error"] },
+          "queried_at": { "type": ["string", "null"], "format": "date-time" },
+          "source_updated_at": { "type": ["string", "null"], "format": "date-time" },
+          "data": { "type": ["object", "array", "null"] },
+          "error": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "properties": {
+              "code": { "type": "string" },
+              "message": { "type": "string" },
+              "retryable": { "type": "boolean" }
+            },
+            "required": ["code", "message", "retryable"]
+          }
+        }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classification", "confidence", "evidence_count"],
+      "properties": {
+        "classification": {
+          "type": "string",
+          "enum": ["malicious", "suspicious", "no_malicious_evidence", "insufficient_evidence"]
+        },
+        "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+        "evidence_count": { "type": "integer", "minimum": 0 },
+        "summary": { "type": "string" }
+      }
+    }
+  }
+}
