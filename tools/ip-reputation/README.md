@@ -1,40 +1,24 @@
 # IP Reputation Analyzer
 
-Status: planned.
+Status: **Python reference implementation in progress**.
 
-## Purpose
-
-Perform read-only enrichment of public IPv4 and IPv6 indicators using configured threat-intelligence providers.
-
-## Initial providers
-
-- AbuseIPDB
-- VirusTotal
-- AlienVault OTX
-- URLhaus (only where an IP lookup is supported)
-- ThreatFox (only where an IP lookup is supported)
-
-## Planned capabilities
-
-- Single IP lookup.
-- IPv4 and IPv6 validation.
-- Provider selection.
-- Independent provider status and partial results.
-- Terminal, JSON and CSV output.
-- Batch input.
-- Provider-specific timeout and rate-limit handling.
+Read-only enrichment for public IPv4 and IPv6 indicators using independent provider adapters.
 
 ## Implementations
 
-- `python/`
-- `powershell/`
-- `go/`
-- `bash/`
+- Python — initial reference implementation: [README](python/README.md)
+- PowerShell — planned
+- Go — planned
+- Bash — planned
 
-Each implementation will be standalone and will follow the output contract in `schemas/ip-reputation.schema.json`.
+## Provider coverage
+
+- AbuseIPDB — implemented in Python.
+- ThreatFox — implemented in Python.
+- AlienVault OTX — implemented in Python.
+- VirusTotal — excluded from the MVP due to strict Public API non-commercial restrictions and indicator data-sharing implications.
+- URLhaus — pending validation of IP lookup support and applicable policy.
 
 ## Safety
 
-The initial release is read-only. It will not submit indicators, upload samples, block IPs or perform remediation. Private, loopback, link-local and reserved IPs will not be sent to providers by default.
-
-See the root README and `docs/provider-policy.md` before configuring any provider, especially for corporate/SOC use.
+The initial Python release is restricted to personal/lab use. It rejects non-global IPs and performs read-only lookups only. Corporate/SOC usage requires provider-specific terms and plan approval; a free key alone is not authorization. See [provider policy](../../docs/provider-policy.md).
