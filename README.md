@@ -16,7 +16,7 @@ Open-source collection of independent command-line tools for defensive security 
 |---|---|---|
 | IP Reputation Analyzer | Enrich IPv4/IPv6 indicators | Python MVP in progress |
 | Hash Intelligence Analyzer | Enrich file hashes | Planned |
-| Domain Intelligence Analyzer | Enrich domains | Planned |
+| Domain Discovery | Passive domain discovery from Certificate Transparency | Python MVP in progress |
 | URL Intelligence Analyzer | Enrich URLs | Planned |
 | IOC Correlator | Correlate results from multiple sources | Planned |
 
@@ -72,7 +72,7 @@ examples/   Synthetic input and output examples
 
 ## Status
 
-The repository is in its architecture and initial implementation stage. The IP Reputation Analyzer has an initial Python implementation with AbuseIPDB, ThreatFox and AlienVault OTX adapters, basic tests and a GitHub Actions test workflow. PowerShell, Go and Bash implementations remain planned. Interfaces and schemas may evolve before the first stable release.
+The repository is in its architecture and initial implementation stage. The IP Reputation Analyzer has an initial Python implementation with AbuseIPDB, ThreatFox and AlienVault OTX adapters. Domain Discovery has an initial Python CLI for crt.sh Certificate Transparency lookups. Both are early implementations with basic tests; PowerShell, Go and Bash implementations remain planned. Interfaces and schemas may evolve before the first stable release.
 
 ## Disclaimer
 
