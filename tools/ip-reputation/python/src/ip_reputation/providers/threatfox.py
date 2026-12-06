@@ -1,0 +1,32 @@
+from requests import RequestException
+from ..models import ProviderResult
+from .base import Provider, ProviderHTTPError, utc_now
+
+class ThreatFoxProvider(Provider):
+    name = "threatfox"
+    endpoint = "https://threatfox-api.abuse.ch/api/v1/"
+
+    def __init__(self, timeout: float, auth_key: str | None):
+        super().__init__(timeout)
+        self.auth_key = auth_key
+
+    def lookup(self, ip: str) -> ProviderResult:
+        if not self.auth_key or not self.auth_key.strip():
+            return ProviderResult(self.name, "not_configured")
+        queried_at = utc_now()
+        try:
+            _, payload = self.request_json("POST", self.endpoint, headers={"Auth-Key": self.auth_key}, json={"query": "search_ioc", "search_term": ip, "exact_match": True})
+            if not isinstance(payload, dict):
+                raise ProviderHTTPError("invalid_payload", "Unexpected response.", False)
+            query_status = payload.get("query_status")
+            if query_status == "no_result":
+                return ProviderResult(self.name, "no_match", data=[], queried_at=queried_at)
+            if query_status != "ok":
+                return ProviderResult(self.name, "error", queried_at=queried_at, error={"code": "provider_status", "message": "ThreatFox did not return query_status=ok.", "retryable": False})
+            records = payload.get("data") or []
+            return ProviderResult(self.name, "success" if records else "no_match", data=records, queried_at=queried_at)
+        except ProviderHTTPError as exc:
+            status = "rate_limited" if exc.code == "rate_limited" else "error"
+            return ProviderResult(self.name, status, queried_at=queried_at, error={"code": exc.code, "message": str(exc), "retryable": exc.retryable})
+        except RequestException:
+            return ProviderResult(self.name, "timeout", queried_at=queried_at, error={"code": "network_error", "message": "Network request failed.", "retryable": True})
