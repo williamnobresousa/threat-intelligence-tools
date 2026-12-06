@@ -1,4 +1,4 @@
-from requests import RequestException
+from requests import RequestException, Timeout
 from ..models import ProviderResult
 from .base import Provider, ProviderHTTPError, utc_now
 
@@ -30,5 +30,7 @@ class AbuseIPDBProvider(Provider):
         except ProviderHTTPError as exc:
             status = "rate_limited" if exc.code == "rate_limited" else "error"
             return ProviderResult(self.name, status, queried_at=queried_at, error={"code": exc.code, "message": str(exc), "retryable": exc.retryable})
+        except Timeout:
+            return ProviderResult(self.name, "timeout", queried_at=queried_at, error={"code": "request_timeout", "message": "Provider request timed out.", "retryable": True})
         except RequestException:
-            return ProviderResult(self.name, "timeout", queried_at=queried_at, error={"code": "network_error", "message": "Network request failed.", "retryable": True})
+            return ProviderResult(self.name, "error", queried_at=queried_at, error={"code": "network_error", "message": "Network request failed.", "retryable": True})
