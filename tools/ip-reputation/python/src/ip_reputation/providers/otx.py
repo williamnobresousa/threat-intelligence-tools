@@ -11,6 +11,8 @@ class OTXProvider(Provider):
         self.api_key = api_key
 
     def lookup(self, ip: str, version: int) -> ProviderResult:
+        if not self.api_key or not self.api_key.strip():
+            return ProviderResult(self.name, "not_configured")
         queried_at = utc_now()
         kind = "IPv4" if version == 4 else "IPv6"
         headers = {"X-OTX-API-KEY": self.api_key} if self.api_key else {}
