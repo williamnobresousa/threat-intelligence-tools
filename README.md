@@ -14,7 +14,7 @@ Open-source collection of independent command-line tools for defensive security 
 
 | Tool | Purpose | Status |
 |---|---|---|
-| IP Reputation Analyzer | Enrich IPv4/IPv6 indicators | Planned |
+| IP Reputation Analyzer | Enrich IPv4/IPv6 indicators | Python MVP in progress |
 | Hash Intelligence Analyzer | Enrich file hashes | Planned |
 | Domain Intelligence Analyzer | Enrich domains | Planned |
 | URL Intelligence Analyzer | Enrich URLs | Planned |
@@ -72,7 +72,7 @@ examples/   Synthetic input and output examples
 
 ## Status
 
-The repository is in its architecture and initial implementation stage. Interfaces and schemas may evolve before the first stable release.
+The repository is in its architecture and initial implementation stage. The IP Reputation Analyzer has an initial Python implementation with AbuseIPDB, ThreatFox and AlienVault OTX adapters, basic tests and a GitHub Actions test workflow. PowerShell, Go and Bash implementations remain planned. Interfaces and schemas may evolve before the first stable release.
 
 ## Disclaimer
 
