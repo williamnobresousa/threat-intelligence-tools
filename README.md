@@ -17,7 +17,8 @@ Open-source collection of independent command-line tools for defensive security 
 | IP Reputation Analyzer | Enrich IPv4/IPv6 indicators | Python MVP in progress |
 | Hash Intelligence Analyzer | Enrich file hashes | Planned |
 | Domain Discovery | Passive domain discovery from Certificate Transparency | Python MVP in progress |
-| URL Intelligence Analyzer | Enrich URLs | Planned |
+| Phishing Intelligence | Read-only PhishStats lookups for domains, IPs and URLs | Python MVP in progress |
+| URL Intelligence Analyzer | Multi-source URL enrichment | Planned |
 | IOC Correlator | Correlate results from multiple sources | Planned |
 
 ## Supported implementations
@@ -31,15 +32,7 @@ Each implementation is standalone. No language runtime is required by another im
 
 ## Intelligence sources
 
-Initial provider candidates:
-
-- AbuseIPDB
-- VirusTotal
-- URLhaus
-- ThreatFox
-- AlienVault OTX
-
-Provider availability, supported indicator types, quotas and terms vary. A provider is queried only when the requested operation is supported and its credentials/configuration are available.
+Initial provider candidates include AbuseIPDB, VirusTotal, URLhaus, ThreatFox, AlienVault OTX and PhishStats. Provider availability, supported indicator types, quotas and terms vary. A provider is queried only when the requested operation is supported and its credentials/configuration are available.
 
 ## Important: personal and corporate use
 
@@ -50,6 +43,7 @@ Before enabling a provider in a corporate environment, the operator must verify 
 - VirusTotal Public API is restricted to non-commercial/academic use and must not be used in commercial products, services or business workflows.
 - AbuseIPDB Free/Individual plans are restricted to non-commercial personal projects.
 - abuse.ch community APIs are subject to fair-use principles; commercial or for-profit use may require the enhanced commercial API.
+- PhishStats permits documented read-only API queries subject to quotas and acceptable-use terms; redistribution/resale of raw feeds is restricted without written permission.
 
 The tool must not bypass these restrictions. Provider policies can change; consult the official documentation linked in `docs/provider-policy.md`.
 
@@ -72,7 +66,7 @@ examples/   Synthetic input and output examples
 
 ## Status
 
-The repository is in its architecture and initial implementation stage. The IP Reputation Analyzer has an initial Python implementation with AbuseIPDB, ThreatFox and AlienVault OTX adapters. Domain Discovery has an initial Python CLI for crt.sh Certificate Transparency lookups. Both are early implementations with basic tests; PowerShell, Go and Bash implementations remain planned. Interfaces and schemas may evolve before the first stable release.
+The repository is in its architecture and initial implementation stage. The IP Reputation Analyzer has an initial Python implementation with AbuseIPDB, ThreatFox and AlienVault OTX adapters. Domain Discovery has an initial Python CLI for crt.sh Certificate Transparency lookups. Phishing Intelligence has an initial Python CLI for read-only PhishStats domain, IP and URL lookups. These are early implementations with basic unit tests; PowerShell, Go and Bash implementations remain planned. Interfaces and schemas may evolve before the first stable release.
 
 ## Disclaimer
 
