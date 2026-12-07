@@ -13,6 +13,7 @@ def _ioc_host(ioc) -> str | None:
         return ioc.split(":", 1)[0]
     return ioc  # bare IPv4 or IPv6
 
+
 class ThreatFoxProvider(Provider):
     name = "threatfox"
     endpoint = "https://threatfox-api.abuse.ch/api/v1/"
