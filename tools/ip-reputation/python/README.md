@@ -8,7 +8,7 @@ Initial reference implementation (v0.1.0), for read-only enrichment of public IP
 |---|---|---|---|
 | AbuseIPDB | IP check | ABUSEIPDB_API_KEY | Free/Individual plan is for non-commercial personal use only. |
 | ThreatFox | Exact IOC search | THREATFOX_AUTH_KEY | Community fair-use applies; commercial/for-profit use may require enhanced commercial API. |
-| AlienVault OTX | IPv4/IPv6 general indicator | OTX_API_KEY (optional) | Review current terms and organizational policy. |
+| AlienVault OTX | IPv4/IPv6 general indicator | OTX_API_KEY | Review current terms and organizational policy. |
 
 VirusTotal and URLhaus are not integrated in this MVP. VirusTotal Public API has strict non-commercial restrictions and queried indicators are added to its dataset; it is intentionally excluded pending a separate privacy and policy decision.
 
@@ -69,4 +69,4 @@ Unit tests do not call external services and require no API credentials.
 - One IP per execution; batch mode is not implemented.
 - Bounded retry/backoff and persistent cache are not implemented yet.
 - Provider response fixtures and schema contract tests need expansion before stable release.
-- The result schema is the shared contract; validate every emitted JSON document against it in the next hardening pass.
+- The emitted JSON is validated against the shared schema in the test suite (schema contract test); provider response fixtures still need expansion.
