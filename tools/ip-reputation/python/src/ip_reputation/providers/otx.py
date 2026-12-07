@@ -15,7 +15,7 @@ class OTXProvider(Provider):
             return ProviderResult(self.name, "not_configured")
         queried_at = utc_now()
         kind = "IPv4" if version == 4 else "IPv6"
-        headers = {"X-OTX-API-KEY": self.api_key} if self.api_key else {}
+        headers = {"X-OTX-API-KEY": self.api_key}
         try:
             _, payload = self.request_json("GET", f"{self.endpoint}/{kind}/{ip}/general", headers=headers)
             pulse_info = payload.get("pulse_info", {}) if isinstance(payload, dict) else {}
