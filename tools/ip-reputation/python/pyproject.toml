@@ -10,7 +10,7 @@ requires-python = ">=3.10"
 dependencies = ["requests>=2.31,<3"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<9"]
+dev = ["pytest>=8,<9", "jsonschema>=4.20,<5"]
 
 [project.scripts]
 ip-reputation = "ip_reputation.cli:main"
