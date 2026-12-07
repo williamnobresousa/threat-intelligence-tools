@@ -91,7 +91,11 @@ def main():
     else:
         rendered = render_terminal(result)
     if args.output:
-        args.output.write_text(rendered + ("" if rendered.endswith("\n") else "\n"), encoding="utf-8")
+        try:
+            args.output.write_text(rendered + ("" if rendered.endswith("\n") else "\n"), encoding="utf-8")
+        except OSError as exc:
+            print(f"Output error: {exc}", file=sys.stderr)
+            return 2
     else:
         print(rendered)
     return 0
