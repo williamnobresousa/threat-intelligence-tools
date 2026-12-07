@@ -9,3 +9,14 @@ def test_accepts_global_addresses(value, version):
 def test_rejects_invalid_or_non_global_addresses(value):
     with pytest.raises(IndicatorValidationError):
         validate_ip(value)
+
+
+def test_ipv4_mapped_ipv6_is_normalized_to_ipv4():
+    address = validate_ip("::ffff:8.8.8.8")
+    assert address.version == 4
+    assert str(address) == "8.8.8.8"
+
+
+def test_ipv4_mapped_private_address_is_rejected():
+    with pytest.raises(IndicatorValidationError):
+        validate_ip("::ffff:10.0.0.1")
