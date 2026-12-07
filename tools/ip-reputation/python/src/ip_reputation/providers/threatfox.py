@@ -26,7 +26,7 @@ class ThreatFoxProvider(Provider):
             return ProviderResult(self.name, "not_configured")
         queried_at = utc_now()
         try:
-            _, payload = self.request_json("POST", self.endpoint, headers={"Auth-Key": self.auth_key}, json={"query": "search_ioc", "search_term": ip, "exact_match": True})
+            _, payload = self.request_json("POST", self.endpoint, headers={"Auth-Key": self.auth_key}, json={"query": "search_ioc", "search_term": ip, "exact_match": False})
             if not isinstance(payload, dict):
                 raise ProviderHTTPError("invalid_payload", "Unexpected response.", False)
             query_status = payload.get("query_status")
@@ -34,7 +34,10 @@ class ThreatFoxProvider(Provider):
                 return ProviderResult(self.name, "no_match", data=[], queried_at=queried_at)
             if query_status != "ok":
                 return ProviderResult(self.name, "error", queried_at=queried_at, error={"code": "provider_status", "message": "ThreatFox did not return query_status=ok.", "retryable": False})
-            records = payload.get("data") or []
+            raw = payload.get("data") or []
+            # ThreatFox stores IP IOCs as "ip:port", so the lookup is a substring
+            # search; keep only records whose host part equals the queried IP.
+            records = [r for r in raw if isinstance(r, dict) and _ioc_host(r.get("ioc")) == ip] if isinstance(raw, list) else []
             return ProviderResult(self.name, "success" if records else "no_match", data=records, queried_at=queried_at)
         except ProviderHTTPError as exc:
             status = "rate_limited" if exc.code == "rate_limited" else "error"
