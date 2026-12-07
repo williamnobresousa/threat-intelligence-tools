@@ -71,3 +71,5 @@ The repository is in its architecture and initial implementation stage. The IP R
 ## Disclaimer
 
 This project is intended for defensive security research and authorized security operations. Users are responsible for complying with provider terms, applicable law and their organization's policies.
+
+<!-- CI validation update -->
