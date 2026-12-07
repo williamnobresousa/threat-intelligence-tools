@@ -2,6 +2,17 @@ from requests import RequestException, Timeout
 from ..models import ProviderResult
 from .base import Provider, ProviderHTTPError, utc_now
 
+def _ioc_host(ioc) -> str | None:
+    """Return the host part of a ThreatFox ip or ip:port IOC."""
+    if not isinstance(ioc, str):
+        return None
+    ioc = ioc.strip()
+    if ioc.startswith("["):  # [ipv6]:port
+        return ioc[1:].split("]", 1)[0]
+    if ioc.count(":") == 1:  # ipv4:port
+        return ioc.split(":", 1)[0]
+    return ioc  # bare IPv4 or IPv6
+
 class ThreatFoxProvider(Provider):
     name = "threatfox"
     endpoint = "https://threatfox-api.abuse.ch/api/v1/"
